@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.build-check/
+.dev.vars
+contacts.json
+*.vcf
+recordings/
+
+# Personal: your own settings, notes and voice recordings stay on this computer.
+wrangler.jsonc
+PLAN.md
+PLAN-log-archive.md
+public/audio/*.wav
+.claude/

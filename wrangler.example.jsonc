@@ -1,0 +1,32 @@
+{
+  // Cloudflare settings for the call screener. Copy this file to wrangler.jsonc and fill in
+  // your own values. Secrets (Twilio token, your cell number, the Anthropic key) are NOT
+  // stored here: see README.md, "Setup".
+  "name": "call-screener",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "ai": { "binding": "AI" },
+  "kv_namespaces": [{ "binding": "CALLS", "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" }],
+  // Greeting clips recorded in your own voice live in public/audio (see scripts/make-greetings.sh).
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "WALT", "class_name": "WaltSession" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["WaltSession"] }],
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "OWNER_NAME": "Alex",
+    "TWILIO_NUMBER": "+13125550150",
+    "SPAM_WASTER": "on",
+    "SPAM_MAX_SECONDS": "600",
+    "SPAM_MONTHLY_MINUTES": "450",
+    // Live Walt costs about 8.5 cents a minute: 60 minutes a month is roughly $5.
+    "SPAM_LIVE": "on",
+    "LIVE_MAX_SECONDS": "600",
+    "LIVE_MONTHLY_MINUTES": "60",
+    // Live voice: an ElevenLabs voice from Twilio's list ("Matt", chatty American male) on the v4 model,
+    // then how steady it sounds (lower = more expressive) and how closely it matches the original.
+    "WALT_VOICE": "pwMBn0SsmN1220Aorv15-v4-0.4_0.8"
+  }
+}

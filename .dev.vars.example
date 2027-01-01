@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local testing only. Never commit real values.
+TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TWILIO_AUTH_TOKEN=test-token
+OWNER_CELL=+13125550100
+ANTHROPIC_API_KEY=test-key
+SKIP_SIGNATURE_CHECK=1
